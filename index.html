@@ -6,7 +6,7 @@
   <title>Navidad 2026 | Ministerio Público - Estado Falcón</title>
   <style>
     /* =========================================================
-       COLORES OFICIALES DE LA INSTITUCIÓN (FÁCILES DE CAMBIAR)
+       COLORES OFICIALES DE LA INSTITUCIÓN
        ========================================================= */
     :root {
       --azul-mp: #28347b;          /* Azul oficial exigido */
@@ -31,20 +31,14 @@
       overflow-x: hidden;
     }
 
-    /* Destellos suaves de fondo (estilo noche cálida) */
-    .destellos {
+    /* Lienzo de estrellas doradas en movimiento en el fondo */
+    #estrellasCanvas {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      background-image:
-        radial-gradient(2px 2px at 15% 20%, rgba(187, 180, 126, 0.45) 50%, transparent 100%),
-        radial-gradient(2px 2px at 80% 15%, rgba(255, 255, 255, 0.35) 50%, transparent 100%),
-        radial-gradient(3px 3px at 30% 65%, rgba(187, 180, 126, 0.35) 50%, transparent 100%),
-        radial-gradient(2px 2px at 70% 80%, rgba(255, 255, 255, 0.3) 50%, transparent 100%),
-        radial-gradient(2px 2px at 50% 40%, rgba(187, 180, 126, 0.4) 50%, transparent 100%);
       z-index: 0;
     }
 
@@ -58,7 +52,7 @@
     }
 
     /* =========================================================
-       1. ENCABEZADO Y LOGOS
+       1. ENCABEZADO Y LOGOS (MÁS GRANDES Y SEPARADOS)
        ========================================================= */
     .encabezado {
       text-align: center;
@@ -68,16 +62,14 @@
     .barra-logos {
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 16px;
+      justify-content: space-between;
+      gap: 12px;
       margin-bottom: 18px;
-      flex-wrap: wrap;
     }
 
-    /* Fondo claro suave detrás del logo MP y 57 para que sus tonos azules resalten */
     .marco-logo-claro {
       background: rgba(255, 255, 255, 0.94);
-      padding: 8px 12px;
+      padding: 8px 14px;
       border-radius: 14px;
       border: 1.5px solid var(--dorado-mp);
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
@@ -87,19 +79,19 @@
     }
 
     .marco-logo-claro img {
-      height: 54px;
+      height: 72px;
       width: auto;
       display: block;
       border-radius: 6px;
     }
 
-    /* Logo navideño dorado sin caja blanca para lucir sobre el azul noche */
+    /* Logo navideño dorado sin caja blanca */
     .logo-navidad-central {
       margin: 8px auto 14px;
     }
 
     .logo-navidad-central img {
-      width: 118px;
+      width: 124px;
       height: auto;
       filter: drop-shadow(0 4px 12px rgba(187, 180, 126, 0.35));
     }
@@ -178,7 +170,7 @@
     .video-responsivo {
       position: relative;
       width: 100%;
-      padding-bottom: 56.25%; /* Proporción 16:9 */
+      padding-bottom: 56.25%;
       border-radius: 12px;
       overflow: hidden;
       border: 1px solid var(--dorado-mp);
@@ -214,20 +206,27 @@
     }
 
     /* =========================================================
-       5. GALERÍA DE FOTOS (PARA USAR LUEGO)
+       5. GALERÍA DE FOTOS (2 COLUMNAS EN CELULAR)
        ========================================================= */
     .galeria-fotos {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
     }
 
     .galeria-fotos img {
       width: 100%;
-      height: auto;
+      height: 155px;
+      object-fit: cover;
       border-radius: 12px;
       border: 1.5px solid var(--dorado-mp);
+      cursor: pointer;
       display: block;
+      transition: transform 0.2s ease;
+    }
+
+    .galeria-fotos img:active {
+      transform: scale(0.97);
     }
 
     /* =========================================================
@@ -251,7 +250,7 @@
 </head>
 <body>
 
-  <div class="destellos"></div>
+  <canvas id="estrellasCanvas"></canvas>
 
   <main class="contenedor">
 
@@ -260,11 +259,11 @@
          ======================================================= -->
     <header class="encabezado">
       <div class="barra-logos">
-        <!-- Logo oficial Ministerio Público -->
+        <!-- Logo oficial Ministerio Público (Izquierda) -->
         <div class="marco-logo-claro">
           <img src="logomp.png" alt="Logo Ministerio Público" />
         </div>
-        <!-- Logo 57 Aniversario -->
+        <!-- Logo 57 Aniversario (Derecha) -->
         <div class="marco-logo-claro">
           <img src="57.png" alt="57 Aniversario Ministerio Público" />
         </div>
@@ -303,7 +302,7 @@
     </section>
 
     <!-- =======================================================
-         BLOQUE 4: TEXTO INSTITUCIONAL (EDITA CUALQUIER PALABRA AQUÍ)
+         BLOQUE 4: SALUDO INSTITUCIONAL (EDITA TUS PÁRRAFOS AQUÍ)
          ======================================================= -->
     <section class="tarjeta mensaje-texto">
       <h2 class="titulo-seccion">✦ Saludo Institucional</h2>
@@ -319,15 +318,16 @@
     </section>
 
     <!-- =======================================================
-         BLOQUE 5: SECCIÓN DE FOTOS (CUANDO TENGAS LAS FOTOS, QUITA
-         LAS ETIQUETAS DE COMENTARIO Y CAMBIA LOS NOMBRES)
+         BLOQUE 5: GALERÍA DE FOTOS
+         Cuando subas tus fotos, borra la línea "<!--" de arriba
+         y la línea "-->" de abajo, y pon los nombres reales.
          ======================================================= -->
     <!--
     <section class="tarjeta">
-      <h2 class="titulo-seccion">✦ Momentos Decembrinos</h2>
+      <h2 class="titulo-seccion">✦ Galería Decembrina</h2>
       <div class="galeria-fotos">
-        <img src="foto1.jpg" alt="Celebración Navideña MP Falcón" />
-        <img src="foto2.jpg" alt="Equipo MP Estado Falcón" />
+        <img src="foto1.jpg" alt="Celebración Navideña MP Falcón" onclick="abrirFoto(this.src)" />
+        <img src="foto2.jpg" alt="Equipo MP Estado Falcón" onclick="abrirFoto(this.src)" />
       </div>
     </section>
     -->
@@ -341,6 +341,74 @@
     </footer>
 
   </main>
+
+  <!-- Visor ampliado para las fotos de la galería -->
+  <div id="visorFoto" onclick="this.style.display='none'" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.9); z-index:999; align-items:center; justify-content:center; padding:16px;">
+    <img id="imagenAmpliada" src="" alt="Foto ampliada" style="max-width:100%; max-height:88vh; border-radius:12px; border:2px solid #bbb47e;" />
+  </div>
+
+  <!-- Script de estrellas doradas en movimiento y visor de galería -->
+  <script>
+    function abrirFoto(src) {
+      document.getElementById('imagenAmpliada').src = src;
+      document.getElementById('visorFoto').style.display = 'flex';
+    }
+
+    const canvas = document.getElementById('estrellasCanvas');
+    const ctx = canvas.getContext('2d');
+    let particulas = [];
+
+    function ajustarTamano() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', ajustarTamano);
+    ajustarTamano();
+
+    const totalEstrellas = 45;
+    const colores = ['rgba(187, 180, 126, 0.85)', 'rgba(223, 216, 165, 0.75)', 'rgba(255, 255, 255, 0.6)'];
+
+    for (let i = 0; i < totalEstrellas; i++) {
+      particulas.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        radio: Math.random() * 2.2 + 0.8,
+        velocidadY: Math.random() * 0.7 + 0.25,
+        velocidadX: (Math.random() - 0.5) * 0.3,
+        color: colores[Math.floor(Math.random() * colores.length)],
+        brillo: Math.random() * Math.PI * 2
+      });
+    }
+
+    function animarEstrellas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let p of particulas) {
+        p.y += p.velocidadY;
+        p.x += p.velocidadX;
+        p.brillo += 0.04;
+
+        if (p.y > canvas.height) {
+          p.y = -5;
+          p.x = Math.random() * canvas.width;
+        }
+        if (p.x > canvas.width) p.x = 0;
+        if (p.x < 0) p.x = canvas.width;
+
+        ctx.save();
+        ctx.globalAlpha = 0.45 + Math.abs(Math.sin(p.brillo)) * 0.55;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radio, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.shadowBlur = 6;
+        ctx.shadowColor = '#bbb47e';
+        ctx.fill();
+        ctx.restore();
+      }
+      requestAnimationFrame(animarEstrellas);
+    }
+
+    animarEstrellas();
+  </script>
 
 </body>
 </html>
